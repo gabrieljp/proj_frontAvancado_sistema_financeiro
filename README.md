@@ -9,6 +9,7 @@ Nome completo	GitHub
 Gabriel Marcos Ferreira de Oliveira	@gabrieljp
 Lucas Emanuel de Oliveira Costa	@Lucas-Emanuel-Costa
 Miguel da Silva Lourenço	@NeonDZ7
+Gustavo Chagas do Nascimento @gustavo-chagas
 
 Cada integrante desenvolveu em sua própria branch (feature/nome) e integrou na main por Pull Request.
 
