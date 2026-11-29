@@ -9,12 +9,12 @@ Nome completo	GitHub
 Gabriel Marcos Ferreira de Oliveira	@gabrieljp
 Lucas Custa (completar com o nome completo)	[link do GitHub]
 Gustavo (completar sobrenome)	[link do GitHub]
-Miguel (completar sobrenome)	[link do GitHub]
+Miguel da Silva Lourenço    @NeonDZ7
 
 Cada integrante desenvolveu em sua própria branch (feature/nome) e integrou na main por Pull Request.
 
 ✨ Funcionalidades
-Home (dashboard): total de receitas, despesas e saldo, calculados a partir dos lançamentos.
+Home (dashboard): total de receitas, despesas e saldo, calculados a partir dos lançamentos, e cotação do dólar (API AwesomeAPI).
 Lançamentos:
 lista com tipo (receita/despesa), pessoa, categoria, vencimento e valor;
 cadastro com validação (somente pessoas ativas podem receber lançamentos);
@@ -32,12 +32,13 @@ Material UI (MUI) (biblioteca de componentes)
 axios (requisições HTTP)
 json-server (API simulada local, porta 3001)
 ViaCEP (API externa de consulta de CEP)
+AwesomeAPI (API externa de cotação do dólar)
 📁 Estrutura de pastas
 src/
 ├── components/   componentes reutilizáveis (AppLayout, ResumoCard, LoadingState, ErrorState, PessoaForm)
 ├── pages/        telas (Home, Lancamentos, LancamentoForm, LancamentoDetalhe, Pessoas, Sobre)
 ├── routes/       definição das rotas
-├── services/     acesso às APIs (api.ts, lancamentoService.ts, pessoaService.ts)
+├── services/     acesso às APIs (api.ts, lancamentoService.ts, pessoaService.ts, cotacaoService.ts)
 └── types/        interfaces TypeScript baseadas no UML
 db.json           dados da API simulada (categorias, pessoas, lançamentos)
 🚀 Como executar
