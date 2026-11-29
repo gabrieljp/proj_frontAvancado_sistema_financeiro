@@ -4,7 +4,7 @@ const equipe = [
     'Gabriel Marcos Ferreira de Oliveira',
     'Lucas Custa',
     'Gustavo (sobrenome)',
-    'Miguel (sobrenome)',
+    'Miguel da Silva Lourenço',
 ];
 
 export default function Sobre() {
