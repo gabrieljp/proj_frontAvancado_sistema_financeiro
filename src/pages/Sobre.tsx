@@ -2,8 +2,7 @@ import { Typography, Paper, List, ListItem, ListItemText } from '@mui/material';
 
 const equipe = [
     'Gabriel Marcos Ferreira de Oliveira',
-    'Lucas Custa',
-    'Gustavo (sobrenome)',
+    'Lucas Emanuel Costa',
     'Miguel da Silva Lourenço',
 ];
 
