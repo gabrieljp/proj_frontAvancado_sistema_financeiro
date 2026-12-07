@@ -1,3 +1,5 @@
+/* Remove os espaçamentos padrão e ocupa a largura disponível.
+   O overflow horizontal é ocultado no documento; contêineres próprios, como tabelas, podem definir sua rolagem. */
 html,
 body {
   margin: 0;
