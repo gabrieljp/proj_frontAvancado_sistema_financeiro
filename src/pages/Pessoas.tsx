@@ -1,3 +1,5 @@
+// Coordena a gestão de pessoas: consulta à API, busca, situação, tabela e formulário de cadastro/edição.
+
 import { useEffect, useState } from 'react';
 import {
     Alert,
@@ -27,6 +29,7 @@ import {
 import type { DadosPessoa } from '../services/pessoaService';
 import type { Pessoa } from '../types';
 
+// Prepara o texto para a busca: separa e remove marcas de acentuação e converte para minúsculas em português.
 const normalizar = (texto: string) =>
     texto
         .normalize('NFD')
@@ -34,6 +37,8 @@ const normalizar = (texto: string) =>
         .toLocaleLowerCase('pt-BR');
 
 export default function Pessoas() {
+    // Guarda os dados e estados da página: carregamento e nova tentativa, mensagens, filtros, editor aberto e operações em andamento.
+    // editor null fecha a janela; um objeto sem pessoa abre criação e um objeto com pessoa abre edição.
     const [pessoas, setPessoas] = useState<Pessoa[]>([]);
     const [loading, setLoading] = useState(true);
     const [tentativa, setTentativa] = useState(0);
@@ -46,6 +51,8 @@ export default function Pessoas() {
     const [salvando, setSalvando] = useState(false);
     const [alterandoId, setAlterandoId] = useState<string | null>(null);
 
+    // Busca a lista ao montar a página e quando tentativa muda. O sinal de AbortController cancela uma consulta que deixou de ser necessária;
+    // os callbacks ignoram seu resultado após cancelamento, e a limpeza do efeito chama abort.
     useEffect(() => {
         const controller = new AbortController();
         listarPessoas(controller.signal)
@@ -64,12 +71,15 @@ export default function Pessoas() {
         return () => controller.abort();
     }, [tentativa]);
 
+    // Limpa mensagens antigas e guarda a pessoa escolhida, ou nenhuma pessoa para iniciar um cadastro novo.
     const abrirEditor = (pessoa?: Pessoa) => {
         setErroForm(null);
         setAviso(null);
         setEditor({ pessoa });
     };
 
+    // Escolhe atualizar ou criar conforme o editor. Usa o registro devolvido pela API para atualizar a lista de modo imutável:
+    // map substitui o mesmo ID e spread acrescenta o novo cadastro. O formulário só fecha após o sucesso.
     const salvar = async (dados: DadosPessoa) => {
         setSalvando(true);
         setErroForm(null);
@@ -96,6 +106,8 @@ export default function Pessoas() {
         }
     };
 
+    // Envia o oposto de ativo sem excluir a pessoa. Guarda o ID em processamento para identificar a linha,
+    // atualiza a lista com a resposta confirmada e libera os controles em finally, inclusive quando houver erro.
     const alterarSituacao = async (pessoa: Pessoa) => {
         setAlterandoId(pessoa.id);
         setErro(null);
@@ -124,6 +136,8 @@ export default function Pessoas() {
         }
     };
 
+    // Aplica os filtros por nome e situação e ordena o resultado em português.
+    // A ordenação atua no array produzido por filter, sem ordenar diretamente o estado pessoas.
     const encontradas = pessoas
         .filter(
             (pessoa) =>
@@ -132,9 +146,12 @@ export default function Pessoas() {
                     pessoa.ativo === (situacao === 'ativas')),
         )
         .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+    // Reúne as operações em andamento em um único indicador, usado para evitar ações concorrentes na interface.
     const ocupada = salvando || alterandoId !== null;
 
     return (
+        // Organiza o título e a ação de novo cadastro. O botão fica indisponível durante consultas/operações
+        // ou quando a lista inicial falhou e não há dados carregados.
         <Stack spacing={2}>
             <Stack
                 direction={{ xs: 'column', sm: 'row' }}
@@ -165,6 +182,7 @@ export default function Pessoas() {
                     Nova pessoa
                 </Button>
             </Stack>
+            {/* Mostra a falha com uma ação de nova tentativa: limpar o erro, ativar loading e incrementar tentativa faz o efeito consultar novamente. */}
             {erro && (
                 <Alert
                     severity="error"
@@ -186,6 +204,7 @@ export default function Pessoas() {
                     {erro}
                 </Alert>
             )}
+            {/* Mostra o sucesso como atualização de estado acessível e permite dispensar a mensagem sem refazer a consulta. */}
             {aviso && (
                 <Alert
                     severity="success"
@@ -195,6 +214,7 @@ export default function Pessoas() {
                     {aviso}
                 </Alert>
             )}
+            {/* Agrupa busca e seletor de situação como campos controlados. Alterar seus estados recalcula a lista; Limpar restaura ambos os filtros. */}
             <Paper sx={{ p: 2 }}>
                 <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
                     <TextField
@@ -226,6 +246,8 @@ export default function Pessoas() {
                     </Button>
                 </Stack>
             </Paper>
+            {/* Alterna entre o indicador de carregamento e o resultado. A contagem usa singular/plural;
+                a ausência de registros recebe uma orientação diferente quando existem filtros ativos. */}
             {loading ? (
                 <Box
                     role="status"
@@ -255,6 +277,8 @@ export default function Pessoas() {
                             </Alert>
                         )
                     ) : (
+                        // Mantém a tabela rolável em telas estreitas. Cada pessoa ocupa uma linha com nome, endereço, cidade/UF, situação e ações.
+                        // O complemento só aparece se houver texto, e o Chip identifica a situação por texto e cor.
                         <TableContainer component={Paper}>
                             <Table
                                 aria-label="Pessoas cadastradas"
@@ -326,6 +350,7 @@ export default function Pessoas() {
                                                             'flex-end',
                                                     }}
                                                 >
+                                                    {/* Editar abre os dados da linha; Ativar/Inativar chama a alteração parcial e exibe feedback de gravação no registro em processamento. */}
                                                     <Button
                                                         size="small"
                                                         onClick={() =>
@@ -363,6 +388,8 @@ export default function Pessoas() {
                     )}
                 </>
             )}
+            {/* Monta PessoaForm somente quando há editor aberto. A key distingue a pessoa ou um cadastro novo para reinicializar os campos;
+                as propriedades entregam os dados, o estado de gravação, o erro e as funções de salvar/cancelar. */}
             {editor && (
                 <PessoaForm
                     key={editor.pessoa?.id ?? 'nova'}

@@ -1,5 +1,7 @@
 {
+  // Este projeto organiza as configurações abaixo; seus arquivos são definidos pelos projetos referenciados.
   "files": [],
+  // Separa a checagem do frontend da checagem da configuração do Vite executada em Node.js.
   "references": [
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }

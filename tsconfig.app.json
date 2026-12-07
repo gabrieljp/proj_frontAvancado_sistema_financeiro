@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    // Armazena os metadados incrementais e define a linguagem e as APIs disponíveis no frontend.
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
     "target": "es2023",
     "lib": ["ES2023", "DOM"],
@@ -9,6 +10,7 @@
     "skipLibCheck": true,
 
     /* Bundler mode */
+    // Resolve os módulos como o bundler e preserva a sintaxe de importação; o Vite gera os arquivos finais.
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
@@ -17,10 +19,12 @@
     "jsx": "react-jsx",
 
     /* Linting */
+    // Aponta variáveis/parâmetros sem uso e construções incompatíveis com a transformação esperada.
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
+  // Limita este projeto aos arquivos da aplicação dentro de src.
   "include": ["src"]
 }

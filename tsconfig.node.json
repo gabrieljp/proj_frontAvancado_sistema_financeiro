@@ -1,5 +1,6 @@
 {
   "compilerOptions": {
+    // Configura a checagem dos arquivos executados em Node.js, sem incluir as APIs DOM do navegador.
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
     "target": "es2023",
     "lib": ["ES2023"],
@@ -7,6 +8,7 @@
     "skipLibCheck": true,
 
     /* Bundler mode */
+    // Usa as regras de módulos do Node e verifica o código sem emitir JavaScript; a execução fica com as ferramentas.
     "module": "nodenext",
     "allowImportingTsExtensions": true,
     "verbatimModuleSyntax": true,
@@ -14,10 +16,12 @@
     "noEmit": true,
 
     /* Linting */
+    // Aplica as verificações de código sem uso e de construções compatíveis com a transformação.
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
+  // Aplica esta configuração somente ao arquivo de configuração do Vite.
   "include": ["vite.config.ts"]
 }
